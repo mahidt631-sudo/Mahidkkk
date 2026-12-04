@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Access</title>
+</head>
+<body>
+    <h2>ক্যামেরা এক্সেস চেক করুন</h2>
+    <video id="video" autoplay playsinline style="width: 100%; max-width: 480px; border: 2px solid #333;"></video>
+    <p id="status">অনুগ্রহ করে ক্যামেরার অনুমতি দিন...</p>
+
+    <script>
+        const video = document.getElementById('video');
+        const status = document.getElementById('status');
+
+        async function startCamera() {
+            try {
+                // ক্যামেরার জন্য অনুমতি চাওয়া
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+                status.innerText = "সফল! ক্যামেরা এখন সক্রিয়।";
+                status.style.color = "green";
+            } catch (err) {
+                console.error("Error accessing camera: ", err);
+                status.innerText = "ক্যামেরা এক্সেস ব্যর্থ বা অস্বীকার করা হয়েছে।";
+                status.style.color = "red";
+            }
+        }
+
+        // পেজ লোড হলেই ক্যামেরা চালু করার চেষ্টা করবে
+        window.addEventListener('load', startCamera);
+    </script>
+</body>
+</html>
